@@ -9,106 +9,150 @@ interface HeroSceneProps {
   isMobile?: boolean;
 }
 
-function WorkstationCore({ theme }: { theme: 'dark' | 'light' }) {
-  const meshRef = useRef<THREE.Mesh>(null);
-  const ringRef = useRef<THREE.Mesh>(null);
-  const coreRef = useRef<THREE.Mesh>(null);
-
-  useFrame((state) => {
-    const t = state.clock.getElapsedTime();
-    const mouseX = state.pointer.x * 0.5;
-    const mouseY = state.pointer.y * 0.5;
-
-    if (meshRef.current) {
-      meshRef.current.rotation.y = t * 0.2 + mouseX * 0.5;
-      meshRef.current.rotation.x = Math.sin(t * 0.1) * 0.2 - mouseY * 0.5;
-    }
-
-    if (ringRef.current) {
-      ringRef.current.rotation.x = t * 0.3;
-      ringRef.current.rotation.z = t * 0.2;
-    }
-
-    if (coreRef.current) {
-      const scale = 1 + Math.sin(t * 2) * 0.08;
-      coreRef.current.scale.set(scale, scale, scale);
-    }
-  });
-
+function EnergyCore({ theme }: { theme: 'dark' | 'light' }) {
+  const assemblyRef = useRef<THREE.Group>(null);
+  const innerRef = useRef<THREE.Mesh>(null);
+  const satelliteRef = useRef<THREE.Group>(null);
   const isDark = theme === 'dark';
 
+  useFrame(({ clock, pointer }) => {
+    const time = clock.getElapsedTime();
+    if (assemblyRef.current) {
+      assemblyRef.current.rotation.y = time * 0.16 + pointer.x * 0.16;
+      assemblyRef.current.rotation.x = Math.sin(time * 0.18) * 0.08 - pointer.y * 0.12;
+    }
+    if (innerRef.current) {
+      const pulse = 1 + Math.sin(time * 2.2) * 0.045;
+      innerRef.current.scale.setScalar(pulse);
+    }
+    if (satelliteRef.current) satelliteRef.current.rotation.y = -time * 0.32;
+  });
+
+  const cyan = isDark ? '#42dcff' : '#0284c7';
+  const violet = isDark ? '#b69cff' : '#7c3aed';
+  const ice = isDark ? '#d8f7ff' : '#eff6ff';
+
   return (
-    <group position={[0, 0, 0]}>
-      {/* Central Floating Glass Octahedron */}
-      <Float speed={2} rotationIntensity={0.5} floatIntensity={0.8}>
-        <mesh ref={meshRef}>
-          <octahedronGeometry args={[1.8, 0]} />
+    <group>
+      <group ref={assemblyRef}>
+        {/* Soft energy halo behind the core */}
+        <mesh>
+          <sphereGeometry args={[1.58, 32, 32]} />
+          <meshBasicMaterial color={cyan} transparent opacity={isDark ? 0.055 : 0.075} />
+        </mesh>
+
+        {/* Faceted crystalline shell */}
+        <Float speed={1.25} rotationIntensity={0.12} floatIntensity={0.22}>
+          <mesh>
+            <icosahedronGeometry args={[1.28, 1]} />
+            <meshPhysicalMaterial
+              color={isDark ? '#087fae' : '#60a5fa'}
+              metalness={0.62}
+              roughness={0.2}
+              transmission={0.22}
+              thickness={0.8}
+              clearcoat={1}
+              clearcoatRoughness={0.12}
+              transparent
+              opacity={0.78}
+              flatShading
+            />
+          </mesh>
+          <mesh scale={1.012}>
+            <icosahedronGeometry args={[1.28, 1]} />
+            <meshBasicMaterial color={cyan} wireframe transparent opacity={0.34} />
+          </mesh>
+        </Float>
+
+        {/* Luminous inner nucleus */}
+        <mesh ref={innerRef}>
+          <sphereGeometry args={[0.58, 48, 48]} />
           <meshPhysicalMaterial
-            roughness={0.1}
-            transmission={0.9}
-            thickness={1.2}
-            ior={1.5}
-            reflectivity={0.9}
+            color={ice}
+            emissive={cyan}
+            emissiveIntensity={isDark ? 2.3 : 1.15}
+            metalness={0.12}
+            roughness={0.12}
             clearcoat={1}
-            clearcoatRoughness={0.1}
-            color={isDark ? '#38bdf8' : '#ffffff'}
-            emissive={isDark ? '#0284c7' : '#e0f2fe'}
-            emissiveIntensity={isDark ? 0.2 : 0.1}
-            transparent
-            opacity={0.85}
+            clearcoatRoughness={0.05}
           />
         </mesh>
+        <mesh scale={0.73}>
+          <sphereGeometry args={[0.58, 32, 32]} />
+          <meshBasicMaterial color={violet} wireframe transparent opacity={0.4} />
+        </mesh>
+
+        {/* Three precision orbital rings */}
+        <mesh rotation={[Math.PI / 2.7, 0.15, 0.12]}>
+          <torusGeometry args={[1.82, 0.022, 12, 160]} />
+          <meshStandardMaterial color={violet} emissive={violet} emissiveIntensity={isDark ? 1.9 : 0.8} metalness={0.7} roughness={0.25} />
+        </mesh>
+        <mesh rotation={[0.42, 0.1, Math.PI / 2.25]}>
+          <torusGeometry args={[1.58, 0.012, 10, 140]} />
+          <meshStandardMaterial color={cyan} emissive={cyan} emissiveIntensity={isDark ? 2.2 : 1} />
+        </mesh>
+        <mesh rotation={[1.1, 0.5, -0.5]}>
+          <torusGeometry args={[2.02, 0.008, 8, 160]} />
+          <meshBasicMaterial color={ice} transparent opacity={0.55} />
+        </mesh>
+
+        {/* Tiny orbit markers */}
+        <group ref={satelliteRef}>
+          {[0, 1, 2].map((index) => {
+            const angle = (index / 3) * Math.PI * 2;
+            const radius = 1.82;
+            return (
+              <group key={index} position={[Math.cos(angle) * radius, Math.sin(angle) * radius * 0.52, Math.sin(angle) * radius * 0.72]}>
+                <mesh>
+                  <sphereGeometry args={[0.075, 20, 20]} />
+                  <meshBasicMaterial color={index === 1 ? violet : cyan} />
+                </mesh>
+                <pointLight color={index === 1 ? violet : cyan} intensity={0.7} distance={1.4} />
+              </group>
+            );
+          })}
+        </group>
+      </group>
+
+      {/* Floating translucent interface tiles */}
+      <Float speed={1.1} rotationIntensity={0.16} floatIntensity={0.35}>
+        <group position={[-2.28, 1.2, -0.55]} rotation={[0.08, 0.28, -0.12]}>
+          <mesh>
+            <boxGeometry args={[1.12, 0.72, 0.035]} />
+            <meshPhysicalMaterial color={cyan} metalness={0.35} roughness={0.22} transmission={0.35} transparent opacity={0.7} />
+          </mesh>
+          <mesh position={[0, 0.22, 0.025]}>
+            <boxGeometry args={[0.68, 0.025, 0.008]} />
+            <meshBasicMaterial color={ice} transparent opacity={0.8} />
+          </mesh>
+          {[0, 1, 2].map((i) => (
+            <mesh key={i} position={[-0.28 + i * 0.18, -0.12, 0.03]}>
+              <boxGeometry args={[0.09, 0.12 + i * 0.045, 0.012]} />
+              <meshBasicMaterial color={i === 2 ? violet : ice} transparent opacity={0.72} />
+            </mesh>
+          ))}
+        </group>
       </Float>
 
-      {/* Internal Glowing AI Nucleus */}
-      <mesh ref={coreRef}>
-        <sphereGeometry args={[0.7, 32, 32]} />
-        <meshStandardMaterial
-          color={isDark ? '#38bdf8' : '#2563eb'}
-          emissive={isDark ? '#8b5cf6' : '#3b82f6'}
-          emissiveIntensity={isDark ? 2.5 : 1.2}
-          roughness={0.2}
-        />
-      </mesh>
-
-      {/* Outer Orbiting Cyber Ring */}
-      <mesh ref={ringRef}>
-        <torusGeometry args={[2.7, 0.03, 16, 100]} />
-        <meshStandardMaterial
-          color={isDark ? '#a78bfa' : '#3b82f6'}
-          emissive={isDark ? '#8b5cf6' : '#60a5fa'}
-          emissiveIntensity={isDark ? 1.5 : 0.6}
-          wireframe
-        />
-      </mesh>
-
-      {/* Floating Glass Code Panels */}
-      <Float speed={1.5} rotationIntensity={0.8} floatIntensity={1}>
-        <mesh position={[-2.4, 1.2, -0.8]} rotation={[0.2, 0.4, -0.1]}>
-          <planeGeometry args={[1.6, 1.0]} />
-          <meshPhysicalMaterial
-            transmission={0.85}
-            roughness={0.2}
-            thickness={0.5}
-            color={isDark ? '#06b6d4' : '#ffffff'}
-            transparent
-            opacity={0.7}
-          />
-        </mesh>
-      </Float>
-
-      <Float speed={1.8} rotationIntensity={0.6} floatIntensity={1.2}>
-        <mesh position={[2.5, -1.0, 0.5]} rotation={[-0.2, -0.3, 0.1]}>
-          <boxGeometry args={[1.2, 0.8, 0.1]} />
-          <meshPhysicalMaterial
-            transmission={0.8}
-            roughness={0.15}
-            thickness={0.8}
-            color={isDark ? '#8b5cf6' : '#dbeafe'}
-            transparent
-            opacity={0.75}
-          />
-        </mesh>
+      <Float speed={1.35} rotationIntensity={0.14} floatIntensity={0.42}>
+        <group position={[2.28, -1.05, 0.25]} rotation={[-0.12, -0.24, 0.1]}>
+          <mesh>
+            <boxGeometry args={[0.94, 0.66, 0.04]} />
+            <meshPhysicalMaterial color={violet} metalness={0.38} roughness={0.2} transmission={0.28} transparent opacity={0.68} />
+          </mesh>
+          <mesh position={[0, 0.2, 0.03]}>
+            <boxGeometry args={[0.54, 0.022, 0.01]} />
+            <meshBasicMaterial color={ice} transparent opacity={0.8} />
+          </mesh>
+          <mesh position={[-0.16, -0.07, 0.03]}>
+            <torusGeometry args={[0.12, 0.018, 8, 36]} />
+            <meshBasicMaterial color={cyan} />
+          </mesh>
+          <mesh position={[0.18, -0.09, 0.03]}>
+            <boxGeometry args={[0.28, 0.025, 0.01]} />
+            <meshBasicMaterial color={ice} transparent opacity={0.6} />
+          </mesh>
+        </group>
       </Float>
     </group>
   );
@@ -116,44 +160,30 @@ function WorkstationCore({ theme }: { theme: 'dark' | 'light' }) {
 
 export function HeroScene({ theme, isMobile = false }: HeroSceneProps) {
   const isDark = theme === 'dark';
+  const cyan = isDark ? '#38bdf8' : '#0284c7';
 
   return (
     <div className="w-full h-full relative cursor-grab active:cursor-grabbing">
       <Canvas
-        camera={{ position: [0, 0, 7], fov: 45 }}
-        gl={{ antialias: true, alpha: true }}
-        dpr={[1, 2]}
+        camera={{ position: [0, 0, 7.2], fov: 42 }}
+        gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+        dpr={isMobile ? [1, 1.25] : [1, 1.6]}
+        performance={{ min: 0.65 }}
       >
-        {/* Dynamic Studio Lighting based on theme */}
-        <ambientLight intensity={isDark ? 0.6 : 1.2} />
-        <directionalLight
-          position={[10, 10, 5]}
-          intensity={isDark ? 1.5 : 2.5}
-          color={isDark ? '#e0f2fe' : '#ffffff'}
-        />
-        <pointLight
-          position={[-10, -10, -5]}
-          intensity={isDark ? 2.0 : 1.0}
-          color={isDark ? '#a78bfa' : '#3b82f6'}
-        />
-        <pointLight
-          position={[0, 0, 5]}
-          intensity={isDark ? 1.8 : 0.8}
-          color={isDark ? '#38bdf8' : '#60a5fa'}
-        />
-
-        {/* 3D Neural Particles Cloud */}
-        {!isMobile && <NeuralParticles theme={theme} count={isMobile ? 100 : 250} />}
-
-        {/* Central Workstation Object */}
-        <WorkstationCore theme={theme} />
-
+        <ambientLight intensity={isDark ? 0.42 : 0.85} />
+        <directionalLight position={[5, 7, 5]} intensity={isDark ? 1.35 : 1.8} color={isDark ? '#d9f5ff' : '#ffffff'} />
+        <pointLight position={[-4, 2, 2]} intensity={isDark ? 1.5 : 0.7} color={isDark ? '#8b5cf6' : '#7c3aed'} />
+        <pointLight position={[3, -3, 3]} intensity={isDark ? 1.8 : 0.9} color={cyan} />
+        {!isMobile && <NeuralParticles theme={theme} count={180} />}
+        <EnergyCore theme={theme} />
         <OrbitControls
           enableZoom={false}
           enablePan={false}
-          rotateSpeed={0.5}
-          maxPolarAngle={Math.PI / 1.5}
-          minPolarAngle={Math.PI / 3}
+          enableDamping
+          dampingFactor={0.06}
+          rotateSpeed={0.42}
+          maxPolarAngle={Math.PI / 1.55}
+          minPolarAngle={Math.PI / 3.1}
         />
       </Canvas>
     </div>
