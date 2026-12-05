@@ -18,6 +18,8 @@ export function ProjectModal({ project, onClose, theme }: ProjectModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="project-modal-title"
+        tabIndex={-1}
+        onKeyDown={(event) => { if (event.key === "Escape") onClose(); }}
         className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto glass-panel rounded-3xl border border-[var(--glass-border-hover)] bg-[var(--glass-bg-heavy)] shadow-2xl p-6 sm:p-10 space-y-8"
         onClick={(e) => e.stopPropagation()}
       >
