@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { X, Github, ExternalLink, Cpu, CheckCircle2, Layers } from 'lucide-react';
 import { Project } from '../data/projects';
 import { JarvisCore3D } from './3d/JarvisCore3D';
@@ -10,16 +11,34 @@ interface ProjectModalProps {
 }
 
 export function ProjectModal({ project, onClose, theme }: ProjectModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!project) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onClose();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    dialogRef.current?.focus();
+
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [project, onClose]);
+
   if (!project) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-md animate-fadeIn" onClick={onClose}>
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="project-modal-title"
         tabIndex={-1}
-        onKeyDown={(event) => { if (event.key === "Escape") onClose(); }}
         className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto glass-panel rounded-3xl border border-[var(--glass-border-hover)] bg-[var(--glass-bg-heavy)] shadow-2xl p-6 sm:p-10 space-y-8"
         onClick={(e) => e.stopPropagation()}
       >
@@ -172,7 +191,6 @@ export function ProjectModal({ project, onClose, theme }: ProjectModalProps) {
             Close Window
           </button>
         </div>
-
       </div>
     </div>
   );

@@ -3,23 +3,16 @@ import { motion } from 'framer-motion';
 export function Loader() {
   return (
     <motion.div
+      aria-hidden="true"
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.6, ease: 'easeInOut' }}
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[var(--background)] backdrop-blur-2xl"
+      className="pointer-events-none fixed inset-0 z-50 flex flex-col items-center justify-center bg-[var(--background)] backdrop-blur-2xl"
     >
       <div className="relative flex items-center justify-center">
-        {/* Pulsing Liquid Ring */}
-        <motion.div
-          animate={{ scale: [1, 1.25, 1], rotate: [0, 180, 360], opacity: [0.4, 0.8, 0.4] }}
-          transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
-          className="w-28 h-28 rounded-full border-2 border-dashed border-[var(--accent-cyan)] shadow-[0_0_40px_rgba(56,189,248,0.3)]"
-        />
-        <motion.div
-          animate={{ scale: [1.2, 1, 1.2], rotate: [360, 180, 0], opacity: [0.3, 0.7, 0.3] }}
-          transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute w-36 h-36 rounded-full border border-solid border-[var(--accent-violet)]"
-        />
+        {/* CSS-driven rings keep the exit animation free to finish. */}
+        <div className="w-28 h-28 rounded-full border-2 border-dashed border-[var(--accent-cyan)] shadow-[0_0_40px_rgba(56,189,248,0.3)] animate-spin" />
+        <div className="absolute w-36 h-36 rounded-full border border-solid border-[var(--accent-violet)] animate-[spin_3s_linear_infinite_reverse]" />
 
         {/* DS Logo */}
         <div className="absolute flex items-center justify-center">
