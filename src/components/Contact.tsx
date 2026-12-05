@@ -31,13 +31,27 @@ export function Contact() {
       `Subject: ${subject}`,
       '',
       formData.message.trim(),
-    ].join('\\n');
+    ].join('\n');
 
     try {
-      if (!navigator.clipboard?.writeText) {
-        throw new Error('Clipboard access is unavailable in this browser.');
+      // Use the synchronous copy command first so the browser's user-activation
+      // permission is still available; fall back to the async Clipboard API.
+      const temporaryInput = document.createElement('textarea');
+      temporaryInput.value = message;
+      temporaryInput.setAttribute('readonly', '');
+      temporaryInput.style.position = 'fixed';
+      temporaryInput.style.opacity = '0';
+      document.body.appendChild(temporaryInput);
+      temporaryInput.select();
+      const copiedSynchronously = document.execCommand('copy');
+      temporaryInput.remove();
+
+      if (!copiedSynchronously) {
+        if (!navigator.clipboard?.writeText) {
+          throw new Error('Clipboard access is unavailable in this browser.');
+        }
+        await navigator.clipboard.writeText(message);
       }
-      await navigator.clipboard.writeText(message);
       setStatus('success');
       setFormData({ name: '', email: '', subject: '', message: '' });
     } catch {
