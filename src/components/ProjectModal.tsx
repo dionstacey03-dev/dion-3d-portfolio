@@ -13,8 +13,13 @@ export function ProjectModal({ project, onClose, theme }: ProjectModalProps) {
   if (!project) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-md animate-fadeIn">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-md animate-fadeIn" onClick={onClose}>
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="project-modal-title"
+        tabIndex={-1}
+        onKeyDown={(event) => { if (event.key === "Escape") onClose(); }}
         className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto glass-panel rounded-3xl border border-[var(--glass-border-hover)] bg-[var(--glass-bg-heavy)] shadow-2xl p-6 sm:p-10 space-y-8"
         onClick={(e) => e.stopPropagation()}
       >
@@ -51,7 +56,7 @@ export function ProjectModal({ project, onClose, theme }: ProjectModalProps) {
             )}
           </div>
 
-          <h3 className="text-2xl sm:text-4xl font-extrabold text-[var(--text-primary)] tracking-tight">
+          <h3 id="project-modal-title" className="text-2xl sm:text-4xl font-extrabold text-[var(--text-primary)] tracking-tight">
             {project.title}
           </h3>
           <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">

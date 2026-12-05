@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#050507"/>
+      <stop offset="1" stop-color="#101426"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset=".55" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="930" cy="180" r="340" fill="url(#glow)"/>
+  <circle cx="180" cy="570" r="300" fill="url(#glow)" opacity=".65"/>
+  <g opacity=".16" stroke="#94a3b8" stroke-width="1">
+    <path d="M 0 0 V 630"/><path d="M 64 0 V 630"/><path d="M 128 0 V 630"/><path d="M 192 0 V 630"/><path d="M 256 0 V 630"/><path d="M 320 0 V 630"/><path d="M 384 0 V 630"/><path d="M 448 0 V 630"/><path d="M 512 0 V 630"/><path d="M 576 0 V 630"/><path d="M 640 0 V 630"/><path d="M 704 0 V 630"/><path d="M 768 0 V 630"/><path d="M 832 0 V 630"/><path d="M 896 0 V 630"/><path d="M 960 0 V 630"/><path d="M 1024 0 V 630"/><path d="M 1088 0 V 630"/><path d="M 1152 0 V 630"/><path d="M 1216 0 V 630"/>
+    <path d="M 0 0 H 1200"/><path d="M 0 64 H 1200"/><path d="M 0 128 H 1200"/><path d="M 0 192 H 1200"/><path d="M 0 256 H 1200"/><path d="M 0 320 H 1200"/><path d="M 0 384 H 1200"/><path d="M 0 448 H 1200"/><path d="M 0 512 H 1200"/><path d="M 0 576 H 1200"/><path d="M 0 640 H 1200"/>
+  </g>
+  <rect x="76" y="74" width="1048" height="482" rx="34" fill="#ffffff" fill-opacity=".035" stroke="#ffffff" stroke-opacity=".13"/>
+  <rect x="118" y="116" width="96" height="96" rx="25" fill="#0c0d12" stroke="url(#accent)" stroke-width="3"/>
+  <text x="166" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="44" font-weight="800" fill="url(#accent)">DS</text>
+  <text x="118" y="315" font-family="Arial, sans-serif" font-size="62" font-weight="800" letter-spacing="1" fill="#ffffff">DION STACEY SELLAR</text>
+  <text x="120" y="382" font-family="Arial, sans-serif" font-size="31" font-weight="600" fill="url(#accent)">Software Developer · AI Builder</text>
+  <text x="120" y="442" font-family="Arial, sans-serif" font-size="22" fill="#cbd5e1">3D Interactive Portfolio · React · TypeScript · Three.js</text>
+  <path d="M 120 485 H 420" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
+  <text x="1080" y="510" text-anchor="end" font-family="Arial, sans-serif" font-size="17" letter-spacing="3" fill="#94a3b8">LIQUID GLASS EXPERIENCE</text>
+</svg>

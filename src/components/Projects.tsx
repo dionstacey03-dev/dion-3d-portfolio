@@ -57,7 +57,7 @@ export function Projects({ theme }: ProjectsProps) {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 glass-panel p-4 sm:p-6 rounded-2xl border border-[var(--glass-border)]">
           
           {/* Category Filter Pills */}
-          <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
+          <div className="flex flex-wrap items-center gap-2 w-full md:w-auto" role="group" aria-label="Filter projects by category">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat}
@@ -78,6 +78,7 @@ export function Projects({ theme }: ProjectsProps) {
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 transform -translate-y-1/2 text-[var(--text-muted)]" />
             <input
               type="text"
+              aria-label="Search projects or technologies"
               placeholder="Search projects or tools..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}

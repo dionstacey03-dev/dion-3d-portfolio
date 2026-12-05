@@ -34,8 +34,7 @@ export const PROJECTS_DATA: Project[] = [
       'Vite'
     ],
     status: 'Active Development',
-    github: 'https://github.com/dionstacey03-dev',
-    featured: true,
+        featured: true,
     isFlagship: true,
     features: [
       'Wake-word activation & offline speech parsing',
@@ -65,8 +64,7 @@ export const PROJECTS_DATA: Project[] = [
     category: 'Full Stack',
     technologies: ['React', 'Vite', 'JavaScript', 'AI Integrations', 'Modern CSS'],
     status: 'In Development',
-    github: 'https://github.com/dionstacey03-dev',
-    featured: true,
+        featured: true,
     features: [
       'Interactive Student Dashboard with grade & deadline analytics',
       'AI Assistant for course Q&A and assignment guidance',
@@ -85,8 +83,7 @@ export const PROJECTS_DATA: Project[] = [
     category: 'AI',
     technologies: ['Python', 'React', 'FastAPI', 'AI Algorithms', 'Maps API'],
     status: 'In Development',
-    github: 'https://github.com/dionstacey03-dev',
-    featured: true,
+        featured: true,
     features: [
       'Dynamic Sri Lankan itinerary adaptation based on weather & monsoon seasons',
       'Route optimization taking road topography and travel times into account',
@@ -104,8 +101,7 @@ export const PROJECTS_DATA: Project[] = [
     category: 'Full Stack',
     technologies: ['React', 'Vite', 'JavaScript', 'API Architecture', 'Recharts'],
     status: 'In Development',
-    github: 'https://github.com/dionstacey03-dev',
-    featured: true,
+        featured: true,
     features: [
       'Lead management pipeline with drag-and-drop status stages',
       'AI-generated follow-up email & messaging templates',
@@ -122,9 +118,7 @@ export const PROJECTS_DATA: Project[] = [
     category: 'Web',
     technologies: ['React', 'Vite', 'CSS', 'Responsive Design', 'Audio Integration'],
     status: 'Completed',
-    github: 'https://github.com/dionstacey03-dev',
-    demo: 'https://dion-portfolio-sigma.vercel.app',
-    featured: true,
+        featured: true,
     features: [
       'Non-linear narrative progression with branch choices',
       'Responsive Liquid Glass photo and memory galleries',

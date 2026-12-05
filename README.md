@@ -1,6 +1,6 @@
 # Dion Stacey Sellar — 3D Liquid Glass Portfolio
 
-A production-ready, futuristic 3D interactive professional portfolio website for **Dion Stacey Sellar**, a Software Engineering undergraduate at Plymouth University (NSBM) and aspiring AI & Full-Stack Developer.
+A 3D interactive professional portfolio website for **Dion Stacey Sellar**, a Software Engineering undergraduate at Plymouth University (NSBM) and aspiring AI & Full-Stack Developer.
 
 Built with a sophisticated **Liquid Glass design system**, 3D workspace canvas, smooth animations, and complete **Dark + Light theme mode** support.
 
@@ -50,7 +50,7 @@ src/
 │   ├── Hero.tsx                 # Full-screen hero, rotating roles, CTAs & 3D canvas
 │   ├── Journey.tsx              # Chronological vertical timeline
 │   ├── Loader.tsx               # DS monogram initial liquid loading screen
-│   ├── Navbar.tsx font          # Floating Liquid Glass navbar & mobile drawer
+│   ├── Navbar.tsx               # Floating Liquid Glass navbar & mobile drawer
 │   ├── ProjectModal.tsx         # Expanded project architecture inspector
 │   ├── Projects.tsx             # Featured work showcase, search & category filters
 │   ├── Skills.tsx               # Categorized skill pills & 3D orbit
@@ -73,10 +73,12 @@ src/
 
 ## 🚀 Development & Setup
 
+**Requirements:** Node.js 20.19+ or 22.12+ and npm. Use the committed `package-lock.json` for reproducible installs.
+
 ### 1. Install Dependencies
 
 ```bash
-npm install
+npm ci
 ```
 
 ### 2. Run Local Development Server
@@ -97,7 +99,7 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
 npm run build
 ```
 
-The compiled output will be generated in the `dist/` directory.
+The compiled output will be generated in the `dist/` directory. The CI workflow runs the TypeScript check and production build for pushes to `main` and pull requests targeting `main`.
 
 ### Deploying to Vercel
 
@@ -105,7 +107,7 @@ The compiled output will be generated in the `dist/` directory.
 vercel --prod
 ```
 
-Or connect the GitHub repository [https://github.com/dionstacey03-dev](https://github.com/dionstacey03-dev) directly to Vercel.
+Or import this repository into Vercel. Use the repository root as the project root, `npm run build` as the build command, and `dist` as the output directory. No environment variables are required by the current frontend.
 
 ---
 
@@ -116,7 +118,7 @@ Or connect the GitHub repository [https://github.com/dionstacey03-dev](https://g
 - **Focus**: Software Development, AI Systems, Local LLMs, Full-Stack Architecture
 - **GitHub**: [dionstacey03-dev](https://github.com/dionstacey03-dev)
 - **LinkedIn**: [dion-stacey-sellar](https://www.linkedin.com/in/dion-stacey-sellar-1066a7339/)
-- **Live Site**: [dion-portfolio-sigma.vercel.app](https://dion-portfolio-sigma.vercel.app)
+- **Live Site**: [dion-3d-portfolio.vercel.app](https://dion-3d-portfolio.vercel.app)
 
 ---
 

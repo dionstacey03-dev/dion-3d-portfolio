@@ -4,14 +4,18 @@ import { motion } from 'framer-motion';
 export function CustomCursor() {
   const [position, setPosition] = useState({ x: -100, y: -100 });
   const [isHovered, setIsHovered] = useState(false);
-  const [isTouchDevice, setIsTouchDevice] = useState(false);
+  const [shouldHideCursor, setShouldHideCursor] = useState(false);
 
   useEffect(() => {
-    // Detect touch device
-    if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
-      setIsTouchDevice(true);
-      return;
-    }
+    // Keep the native pointer on touch, coarse-pointer, and reduced-motion devices.
+    const touchQuery = window.matchMedia('(pointer: coarse)');
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updateCursorPreference = () => {
+      setShouldHideCursor(touchQuery.matches || motionQuery.matches || navigator.maxTouchPoints > 0);
+    };
+    updateCursorPreference();
+    touchQuery.addEventListener('change', updateCursorPreference);
+    motionQuery.addEventListener('change', updateCursorPreference);
 
     const handleMouseMove = (e: MouseEvent) => {
       setPosition({ x: e.clientX, y: e.clientY });
@@ -30,10 +34,14 @@ export function CustomCursor() {
     };
 
     window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      touchQuery.removeEventListener('change', updateCursorPreference);
+      motionQuery.removeEventListener('change', updateCursorPreference);
+    };
   }, []);
 
-  if (isTouchDevice) return null;
+  if (shouldHideCursor) return null;
 
   return (
     <>

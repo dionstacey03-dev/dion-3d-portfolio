@@ -111,7 +111,9 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
           {/* Mobile Drawer Toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle mobile menu"
+            aria-label={mobileMenuOpen ? "Close mobile menu" : "Open mobile menu"}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
             className="md:hidden glass-button p-2.5 rounded-xl border border-[var(--glass-border)]"
           >
             {mobileMenuOpen ? (
@@ -125,7 +127,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-x-4 top-20 z-50 p-6 glass-panel rounded-3xl border border-[var(--glass-border)] bg-[var(--glass-bg-heavy)] shadow-2xl backdrop-blur-3xl animate-fadeIn">
+        <div id="mobile-navigation" className="md:hidden fixed inset-x-4 top-20 z-50 p-6 glass-panel rounded-3xl border border-[var(--glass-border)] bg-[var(--glass-bg-heavy)] shadow-2xl backdrop-blur-3xl animate-fadeIn">
           <div className="flex flex-col gap-3">
             {NAV_ITEMS.map((item) => {
               const sectionId = item.href.substring(1);
