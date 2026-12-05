@@ -1,0 +1,66 @@
+.tech-constellation {
+  --constellation-cyan: #38d9ff;
+  --constellation-violet: #a78bfa;
+  --constellation-blue: #60a5fa;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: clamp(300px, 34vw, 420px);
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, .2);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(20, 91, 139, .2), transparent 34%),
+    radial-gradient(ellipse at 50% 50%, rgba(124, 58, 237, .12), transparent 65%),
+    linear-gradient(125deg, rgba(7, 15, 27, .98), rgba(16, 22, 43, .96) 52%, rgba(12, 12, 25, .98));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.055), 0 22px 65px rgba(0,0,0,.18);
+}
+.tech-constellation--light {
+  background: radial-gradient(ellipse at 50% 50%, rgba(14,165,233,.14), transparent 36%), radial-gradient(ellipse at 50% 50%, rgba(124,58,237,.09), transparent 68%), linear-gradient(125deg,#f8fbff,#edf3ff 55%,#f8f7ff);
+}
+.tech-constellation::before {
+  content:""; position:absolute; inset:0; z-index:-1; opacity:.35;
+  background-image:radial-gradient(rgba(148,190,230,.65) .8px,transparent .8px);
+  background-size:34px 34px; mask-image:radial-gradient(ellipse at center,black 12%,transparent 82%);
+}
+.tech-constellation__ambient { position:absolute; width:34%; aspect-ratio:1; border-radius:50%; filter:blur(75px); opacity:.15; pointer-events:none; }
+.tech-constellation__ambient--one { left:18%; top:8%; background:var(--constellation-cyan); }
+.tech-constellation__ambient--two { right:14%; bottom:-10%; background:var(--constellation-violet); }
+.tech-constellation__orbit { position:absolute; left:50%; top:49%; border:1px solid rgba(125,211,252,.17); border-radius:50%; transform:translate(-50%,-50%); pointer-events:none; }
+.tech-constellation__orbit--outer { width:min(76%,850px); height:78%; transform:translate(-50%,-50%) rotate(-8deg); }
+.tech-constellation__orbit--middle { width:min(59%,660px); height:65%; transform:translate(-50%,-50%) rotate(22deg); border-color:rgba(167,139,250,.2); }
+.tech-constellation__orbit--inner { width:min(38%,430px); height:46%; transform:translate(-50%,-50%) rotate(-18deg); border-color:rgba(56,217,255,.17); }
+.tech-constellation__connections { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
+.tech-constellation__connections line { stroke:rgba(125,211,252,.22); stroke-width:1; stroke-dasharray:5 8; }
+.tech-constellation__core { position:absolute; left:50%; top:49%; width:148px; height:148px; display:flex; align-items:center; justify-content:center; transform:translate(-50%,-50%); }
+.tech-constellation__core-ring { position:absolute; inset:0; border:1px solid rgba(56,217,255,.5); border-radius:50%; box-shadow:0 0 28px rgba(56,217,255,.16),inset 0 0 24px rgba(56,217,255,.12); animation:constellation-pulse 4s ease-in-out infinite; }
+.tech-constellation__core-orb { width:88px; height:88px; display:grid; place-items:center; border-radius:28px; border:1px solid rgba(186,230,253,.55); color:white; font-size:27px; font-weight:900; letter-spacing:-.07em; background:linear-gradient(145deg,rgba(14,165,233,.92),rgba(79,70,229,.88) 58%,rgba(124,58,237,.9)); box-shadow:0 0 38px rgba(56,189,248,.34),0 12px 34px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.48); animation:constellation-float 5s ease-in-out infinite; }
+.tech-constellation__core-label { position:absolute; top:calc(100% + 13px); white-space:nowrap; color:rgba(191,219,254,.76); font:700 9px/1 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.2em; }
+.tech-constellation--light .tech-constellation__core-label { color:#475569; }
+.tech-constellation__node { position:absolute; display:flex; align-items:center; gap:9px; padding:9px 13px; border-radius:13px; border:1px solid rgba(148,163,184,.23); background:linear-gradient(145deg,rgba(15,23,42,.86),rgba(30,41,59,.72)); color:#e2e8f0; box-shadow:0 8px 24px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.07); backdrop-filter:blur(12px); transform:translate(-50%,-50%); animation:constellation-float 5s ease-in-out infinite; transition:border-color .25s ease,box-shadow .25s ease,background .25s ease; white-space:nowrap; }
+.tech-constellation--light .tech-constellation__node { color:#172033; background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(239,246,255,.86)); border-color:rgba(100,116,139,.22); box-shadow:0 8px 24px rgba(30,41,59,.09),inset 0 1px 0 white; }
+.tech-constellation__node:hover { z-index:3; border-color:rgba(56,217,255,.65); box-shadow:0 0 24px rgba(56,189,248,.2),0 12px 28px rgba(0,0,0,.2); }
+.tech-constellation__node-dot { width:7px; height:7px; flex:0 0 7px; border-radius:50%; background:var(--constellation-cyan); box-shadow:0 0 12px currentColor; }
+.tech-constellation__node--violet .tech-constellation__node-dot { background:var(--constellation-violet); }
+.tech-constellation__node--blue .tech-constellation__node-dot { background:var(--constellation-blue); }
+.tech-constellation__node-label { font:650 12px/1.1 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:-.02em; }
+.tech-constellation__caption { position:absolute; left:50%; bottom:17px; display:flex; align-items:center; gap:9px; transform:translateX(-50%); white-space:nowrap; color:rgba(191,219,254,.7); font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.15em; }
+.tech-constellation--light .tech-constellation__caption { color:#64748b; }
+.tech-constellation__live-dot { width:6px; height:6px; border-radius:50%; background:#34d399; box-shadow:0 0 10px #34d399; }
+.tech-constellation__caption-line { width:34px; height:1px; background:linear-gradient(90deg,transparent,currentColor); }
+@keyframes constellation-float { 0%,100% { margin-top:0; } 50% { margin-top:-7px; } }
+@keyframes constellation-pulse { 0%,100% { transform:scale(.96); opacity:.72; } 50% { transform:scale(1.04); opacity:1; } }
+@media(max-width:640px) {
+  .tech-constellation { height:340px; border-radius:18px; }
+  .tech-constellation__node { padding:7px 9px; gap:6px; }
+  .tech-constellation__node-label { font-size:9px; }
+  .tech-constellation__core { width:112px; height:112px; }
+  .tech-constellation__core-orb { width:68px; height:68px; border-radius:22px; font-size:22px; }
+  .tech-constellation__orbit--outer { width:94%; height:73%; }
+  .tech-constellation__orbit--middle { width:72%; height:57%; }
+  .tech-constellation__orbit--inner { width:48%; height:40%; }
+  .tech-constellation__caption { bottom:13px; font-size:8px; letter-spacing:.08em; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .tech-constellation__node,.tech-constellation__core-ring,.tech-constellation__core-orb { animation:none; }
+}
