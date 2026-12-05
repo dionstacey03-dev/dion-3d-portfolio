@@ -11,20 +11,25 @@ export function ThemeToggle({ theme, onToggle }: ThemeToggleProps) {
 
   return (
     <button
+      type="button"
       onClick={onToggle}
       aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-      className="glass-button px-3.5 py-2 text-sm flex items-center gap-2 group transition-all duration-300"
+      aria-pressed={isDark}
+      className="nav-theme-toggle group inline-flex h-10 items-center gap-2 rounded-xl px-3 sm:px-3.5 transition-all duration-300"
       title={`Switch to ${isDark ? 'Light' : 'Dark'} Mode`}
     >
-      <span className="relative flex items-center justify-center w-5 h-5">
+      <span className="relative flex h-5 w-5 items-center justify-center">
         {isDark ? (
-          <Moon className="w-4 h-4 text-cyan-400 group-hover:rotate-12 transition-transform duration-300" />
+          <Moon className="h-[17px] w-[17px] text-cyan-300 transition-transform duration-300 group-hover:-rotate-12" />
         ) : (
-          <Sun className="w-4 h-4 text-amber-500 group-hover:rotate-45 transition-transform duration-300" />
+          <Sun className="h-[18px] w-[18px] text-amber-500 transition-transform duration-300 group-hover:rotate-45" />
         )}
       </span>
-      <span className="font-mono text-xs tracking-wider uppercase">
-        {isDark ? '🌙 Dark' : '☀ Light'}
+      <span className="text-[10px] sm:text-[11px] font-bold tracking-[0.12em] text-[var(--text-primary)]">
+        {isDark ? 'DARK' : 'LIGHT'}
+      </span>
+      <span className={`nav-theme-indicator relative ml-0.5 h-[18px] w-8 rounded-full p-[3px] transition-colors duration-300 ${isDark ? 'is-dark' : 'is-light'}`}>
+        <span className="block h-3 w-3 rounded-full bg-white shadow-md transition-transform duration-300 group-hover:scale-110" />
       </span>
     </button>
   );
