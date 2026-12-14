@@ -19,6 +19,7 @@ updates:
           - "react-dom"
           - "@types/react"
           - "@types/react-dom"
+          - "lucide-react"
       vite-toolchain:
         patterns:
           - "vite"
