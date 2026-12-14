@@ -23,6 +23,23 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Report dependency vulnerabilities
+        continue-on-error: true
+        run: |
+          npm audit --json > npm-audit.json || true
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const report = JSON.parse(fs.readFileSync("npm-audit.json", "utf8"));
+            const entries = Object.entries(report.vulnerabilities ?? {});
+            if (entries.length === 0) {
+              console.log("npm audit: no known vulnerabilities found.");
+            } else {
+              for (const [name, item] of entries) {
+                console.log(`${item.severity.toUpperCase()}: ${name} — direct: ${item.isDirect}; fix: ${JSON.stringify(item.fixAvailable)}`);
+              }
+              console.log(`Total vulnerable packages: ${entries.length}`);
+            }
+          '
       - name: Run TypeScript checks
         run: npm run typecheck
       - name: Build production bundle
