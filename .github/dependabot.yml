@@ -19,3 +19,7 @@ updates:
           - "react-dom"
           - "@types/react"
           - "@types/react-dom"
+      vite-toolchain:
+        patterns:
+          - "vite"
+          - "@vitejs/plugin-react"
